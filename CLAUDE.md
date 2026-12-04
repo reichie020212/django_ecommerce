@@ -21,7 +21,7 @@
   - **Mac mini M4 Pro** (self-hosted, headless) — see `infra/README.md`.
   - **Hetzner Cloud CAX21** (ARM64 VM) — see `infra/HETZNER.md`. The cloud-portable path; substitute any other arm64 cloud VM and the runbook applies unchanged.
 
-The full handoff brief is `CLAUDE_CODE_HANDOFF.md` — that document is the spec; this one is the operating manual. A consolidated setup guide that ties the two production runbooks together with a decision tree and an env-var diff table is `docs/SETUP.md`.
+The full handoff brief is `CLAUDE_CODE_HANDOFF.md` — that document is the spec; this one is the operating manual. The brief is kept locally only: it is gitignored and not published in the public repo. A consolidated setup guide that ties the two production runbooks together with a decision tree and an env-var diff table is `docs/SETUP.md`.
 
 ---
 
@@ -32,7 +32,7 @@ lumen-goods/
 ├── CLAUDE.md
 ├── GEMINI.md
 ├── README.md
-├── CLAUDE_CODE_HANDOFF.md          # original brief — spec, do not delete
+├── CLAUDE_CODE_HANDOFF.md          # original brief — spec, local only (gitignored), do not delete
 ├── prototype/                      # frozen HTML/React prototype (the design source-of-truth)
 ├── docker-compose.yml              # dev stack
 ├── docker-compose.prod.yml         # prod stack
@@ -248,7 +248,7 @@ This project follows the global Division of Labor: **Gemini is the architect, Cl
 
 ## 12. Where to find things
 
-- **Spec / brief**: `CLAUDE_CODE_HANDOFF.md`
+- **Spec / brief**: `CLAUDE_CODE_HANDOFF.md` (local only, gitignored; not in the public repo)
 - **Local-dev quickstart**: `README.md`
 - **Setup guide (local + production, with decision tree + env-diff table)**: `docs/SETUP.md`
 - **Mac mini deploy runbook**: `infra/README.md`

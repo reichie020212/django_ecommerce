@@ -153,4 +153,3 @@ The compose files and image tags don't change. Only `.env` (and the ingress conf
 - [`docs/design-system.md`](design-system.md) — token catalog, component port table, stylesheet split, font loading.
 - [`docs/stripe.md`](stripe.md) — Stripe env, API surface, webhook signature verification, dev tip for `stripe listen`.
 - [`CLAUDE.md`](../CLAUDE.md) — operating manual for AI coding agents (conventions, testing, security, do-not list, current-state snapshot).
-- [`CLAUDE_CODE_HANDOFF.md`](../CLAUDE_CODE_HANDOFF.md) — original brief / spec.

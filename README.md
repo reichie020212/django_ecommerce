@@ -2,7 +2,7 @@
 
 A self-hosted, modern e-commerce store. Django + DRF on the backend; Next.js (App Router, TypeScript, Tailwind tokens) on the frontend; PostgreSQL + Redis + Celery; Stripe for payments. Designed to run on a single Mac mini M4 Pro, headless, behind Caddy and Cloudflare Tunnel.
 
-The full design source-of-truth is the frozen prototype in `prototype/`. The original brief is `CLAUDE_CODE_HANDOFF.md`. Everything else here is implementation.
+The full design source-of-truth is the frozen prototype in `prototype/`. Everything else here is implementation.
 
 ---
 
@@ -167,12 +167,11 @@ docker compose exec api python manage.py createsuperuser
 - [`docs/stripe.md`](docs/stripe.md) — Stripe env, API surface, webhook signature verification, dev tip for `stripe listen`, customer-portal path.
 - [`infra/README.md`](infra/README.md) — Mac mini M4 Pro headless deploy runbook.
 - [`infra/HETZNER.md`](infra/HETZNER.md) — Hetzner Cloud (ARM64 VM) deploy runbook with Cloudflare R2 + Tunnel.
-- [`CLAUDE_CODE_HANDOFF.md`](CLAUDE_CODE_HANDOFF.md) — the original brief / spec.
 
 ---
 
 ## Licence and credits
 
-- Code, docs, the brief and the prototype: MIT, see [`LICENSE`](LICENSE). The brief and the prototype in `prototype/` are my own work, made with Claude Design for this project. Lumen Goods and its products are made up.
+- Code, docs and the prototype: MIT, see [`LICENSE`](LICENSE). The prototype in `prototype/` is my own work, made with Claude Design for this project. Lumen Goods and its products are made up.
 - Fonts: Inter, Instrument Serif and JetBrains Mono, all under the SIL Open Font License 1.1. They are not stored in this repo; `next/font` downloads them at build time.
 - The prototype loads React and Babel (both MIT) from unpkg.

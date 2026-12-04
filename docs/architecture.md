@@ -1,6 +1,6 @@
 # Lumen Goods — architecture
 
-How the system fits together. The spec is in `CLAUDE_CODE_HANDOFF.md`; this doc reflects what's actually built.
+How the system fits together. This doc reflects what's actually built.
 
 ## System diagram (logical)
 
