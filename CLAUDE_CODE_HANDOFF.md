@@ -1,5 +1,7 @@
 # Claude Code Handoff — Lumen Goods E-commerce
 
+> **Provenance.** I (Red Butay, the owner of this repository) made this brief and the prototype in [`prototype/`](prototype/) for this project, using Claude Design. Neither copies third-party material. Lumen Goods is a made-up brand. Both files are covered by this repository's MIT licence ([`LICENSE`](LICENSE)). The brief is kept as exported; file paths in §1 refer to the export folder, now `prototype/`.
+
 > **Mission**: Take the high-fidelity HTML/React prototype in this project and ship it as a production-grade, self-hosted modern e-commerce store.
 
 ---
