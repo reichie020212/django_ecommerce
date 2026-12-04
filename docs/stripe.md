@@ -38,7 +38,7 @@ Until real keys are set, the Shipping form still renders, but `POST /api/checkou
 
 ## Test cards
 
-Stripe's published test cards: `4242 4242 4242 4242` (success), `4000 0000 0000 0002` (declined), `4000 0000 0000 9995` (insufficient funds), `4000 0025 0000 3155` (3DS required). Any future expiry; any 3-digit CVC; any ZIP.
+Use the test card numbers from [Stripe's testing docs](https://docs.stripe.com/testing): the successful-payment card, the generic decline, insufficient funds, and a card that requires 3D Secure. Any future expiry; any 3-digit CVC; any ZIP. They only work with test-mode keys.
 
 ## Local webhook delivery (dev)
 

@@ -162,7 +162,7 @@ const Checkout = ({ items, onBack, onComplete }) => {
 
             <div style={{ display: "flex", gap: 8, alignItems: "flex-start", padding: "12px 14px", background: "var(--paper-2)", borderRadius: "var(--r-md)", fontSize: 12.5, color: "var(--ink-soft)", lineHeight: 1.55 }}>
               <Icon name="info" size={14} style={{ marginTop: 2, flex: "0 0 auto" }}/>
-              <span><b style={{ color: "var(--slate-900)" }}>Demo mode.</b> Use card <span className="mono">4242 4242 4242 4242</span> with any future expiry and any CVC to simulate a successful Stripe charge.</span>
+              <span><b style={{ color: "var(--slate-900)" }}>Demo mode.</b> Enter any 16-digit card number with any future expiry and any CVC to simulate a successful Stripe charge.</span>
             </div>
 
             <div className="checkout-cta-row">

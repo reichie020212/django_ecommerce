@@ -125,7 +125,7 @@ Forward webhook events to your local stack with the Stripe CLI:
 stripe listen --forward-to http://localhost:8000/api/webhooks/stripe/
 ```
 
-Test cards: `4242 4242 4242 4242` (success) · `4000 0000 0000 9995` (insufficient funds) · `4000 0025 0000 3155` (3DS). Full notes: [`docs/stripe.md`](docs/stripe.md).
+Test cards: use the test card numbers from [Stripe's testing docs](https://docs.stripe.com/testing) (successful payment, insufficient funds, 3D Secure). Full notes: [`docs/stripe.md`](docs/stripe.md).
 
 ### Pre-commit hooks
 
@@ -168,3 +168,11 @@ docker compose exec api python manage.py createsuperuser
 - [`infra/README.md`](infra/README.md) — Mac mini M4 Pro headless deploy runbook.
 - [`infra/HETZNER.md`](infra/HETZNER.md) — Hetzner Cloud (ARM64 VM) deploy runbook with Cloudflare R2 + Tunnel.
 - [`CLAUDE_CODE_HANDOFF.md`](CLAUDE_CODE_HANDOFF.md) — the original brief / spec.
+
+---
+
+## Licence and credits
+
+- Code, docs, the brief and the prototype: MIT, see [`LICENSE`](LICENSE). The brief and the prototype in `prototype/` are my own work, made with Claude Design for this project. Lumen Goods and its products are made up.
+- Fonts: Inter, Instrument Serif and JetBrains Mono, all under the SIL Open Font License 1.1. They are not stored in this repo; `next/font` downloads them at build time.
+- The prototype loads React and Babel (both MIT) from unpkg.
