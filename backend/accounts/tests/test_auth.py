@@ -22,7 +22,7 @@ def seeded(db) -> None:
     call_command("import_catalog", stdout=StringIO())
 
 
-def _register(api: APIClient, email: str = "a@b.com") -> dict:
+def _register(api: APIClient, email: str = "a@example.com") -> dict:
     res = api.post(
         "/api/auth/register/",
         {"email": email, "password": "battery horse staple", "first_name": "A", "last_name": "B"},
@@ -36,15 +36,15 @@ def test_register_returns_tokens_and_user(api, db) -> None:
     body = _register(api)
     assert body["access"]
     assert body["refresh"]
-    assert body["user"]["email"] == "a@b.com"
-    assert User.objects.filter(email="a@b.com").exists()
+    assert body["user"]["email"] == "a@example.com"
+    assert User.objects.filter(email="a@example.com").exists()
 
 
 def test_login_with_email(api, db) -> None:
-    _register(api, email="login@b.com")
+    _register(api, email="login@example.com")
     res = api.post(
         "/api/auth/login/",
-        {"email": "login@b.com", "password": "battery horse staple"},
+        {"email": "login@example.com", "password": "battery horse staple"},
         format="json",
     )
     assert res.status_code == 200
@@ -57,14 +57,14 @@ def test_me_requires_auth(api, db) -> None:
 
 
 def test_me_returns_current_user(api, db) -> None:
-    body = _register(api, email="me@b.com")
+    body = _register(api, email="me@example.com")
     api.credentials(HTTP_AUTHORIZATION=f"Bearer {body['access']}")
     res = api.get("/api/auth/me/")
-    assert res.json()["email"] == "me@b.com"
+    assert res.json()["email"] == "me@example.com"
 
 
 def test_addresses_scoped_per_user(api, db) -> None:
-    body = _register(api, email="alice@b.com")
+    body = _register(api, email="alice@example.com")
     api.credentials(HTTP_AUTHORIZATION=f"Bearer {body['access']}")
     api.post(
         "/api/addresses/",
@@ -86,13 +86,13 @@ def test_addresses_scoped_per_user(api, db) -> None:
 
     # Second user can't see the first user's address.
     api2 = APIClient()
-    body2 = _register(api2, email="bob@b.com")
+    body2 = _register(api2, email="bob@example.com")
     api2.credentials(HTTP_AUTHORIZATION=f"Bearer {body2['access']}")
     assert api2.get("/api/addresses/").json() == []
 
 
 def test_orders_scoped_per_user(api, seeded) -> None:
-    body = _register(api, email="orders@b.com")
+    body = _register(api, email="orders@example.com")
     api.credentials(HTTP_AUTHORIZATION=f"Bearer {body['access']}")
     res = api.get("/api/orders/")
     assert res.status_code == 200

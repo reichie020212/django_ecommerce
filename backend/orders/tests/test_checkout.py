@@ -42,7 +42,7 @@ def test_payment_intent_requires_cart(api, seeded) -> None:
 def test_payment_intent_validates_shipping_fields(cart_with_overcoat) -> None:
     res = cart_with_overcoat.post(
         "/api/checkout/payment-intent/",
-        {"email": "no@kidding.com"},  # missing required fields
+        {"email": "incomplete@example.com"},  # missing required fields
         format="json",
     )
     assert res.status_code == 400
@@ -50,7 +50,7 @@ def test_payment_intent_validates_shipping_fields(cart_with_overcoat) -> None:
 
 def _full_shipping(**override) -> dict:
     body = {
-        "email": "a@b.com",
+        "email": "a@example.com",
         "first_name": "A",
         "last_name": "B",
         "address": "1 St",
